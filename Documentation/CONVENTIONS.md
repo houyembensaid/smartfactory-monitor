@@ -2,6 +2,9 @@
 
 A respecter par toute l'equipe pour que les services se branchent entre eux.
 
+## Versions
+Java 17, Spring Boot 3.5.6, Spring Cloud 2025.0.0.
+
 ## Noms des services (spring.application.name)
 Ce nom sert dans Eureka, dans la Gateway (`lb://nom`) et dans OpenFeign.
 Toujours en minuscules avec des tirets.
@@ -9,7 +12,7 @@ Toujours en minuscules avec des tirets.
 | Service | spring.application.name | Port | Responsable | Base |
 |---|---|---|---|---|
 | Eureka Server | eureka-server | 8761 | Socle | - |
-| API Gateway | api-gateway | 8080 | Socle | - |
+| API Gateway | api-gateway | 8090 | Socle | - |
 | Utilisateurs | user-service | 8081 | Farah | H2 |
 | Machines | machine-service | 8082 | Kenza | H2 |
 | Evenements | event-service | 8083 | Houyem | MySQL |
