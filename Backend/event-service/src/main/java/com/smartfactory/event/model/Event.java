@@ -4,8 +4,7 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 /**
- * Une mesure envoyee par une machine (temperature, vibration, ...).
- * Chaque instance correspond a une ligne de la table "events".
+ * Une mesure recue d'un capteur.
  */
 @Entity
 @Table(name = "events")
@@ -15,23 +14,19 @@ public class Event {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Identifiant de la machine (elle vit dans machine-service, pas ici)
-    @Column(nullable = false)
-    private Long machineId;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "sensor_id", nullable = false)
+    private Sensor sensor;
 
-    // Type de mesure : TEMPERATURE, VIBRATION, PRESSION...
-    @Column(nullable = false, length = 50)
-    private String type;
-
-    @Column(nullable = false)
+    @Column(name = "value", nullable = false)
     private Double value;
 
-    @Column(length = 20)
-    private String unit;
+    @Column(name = "event_timestamp", nullable = false)
+    private LocalDateTime timestamp;
 
-    // Moment ou la mesure a ete prise
-    @Column(nullable = false)
-    private LocalDateTime measuredAt;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private EventStatus status;
 
     public Event() {
     }
@@ -39,18 +34,15 @@ public class Event {
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
-    public Long getMachineId() { return machineId; }
-    public void setMachineId(Long machineId) { this.machineId = machineId; }
-
-    public String getType() { return type; }
-    public void setType(String type) { this.type = type; }
+    public Sensor getSensor() { return sensor; }
+    public void setSensor(Sensor sensor) { this.sensor = sensor; }
 
     public Double getValue() { return value; }
     public void setValue(Double value) { this.value = value; }
 
-    public String getUnit() { return unit; }
-    public void setUnit(String unit) { this.unit = unit; }
+    public LocalDateTime getTimestamp() { return timestamp; }
+    public void setTimestamp(LocalDateTime timestamp) { this.timestamp = timestamp; }
 
-    public LocalDateTime getMeasuredAt() { return measuredAt; }
-    public void setMeasuredAt(LocalDateTime measuredAt) { this.measuredAt = measuredAt; }
+    public EventStatus getStatus() { return status; }
+    public void setStatus(EventStatus status) { this.status = status; }
 }

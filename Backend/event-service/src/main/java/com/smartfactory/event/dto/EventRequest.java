@@ -1,6 +1,6 @@
 package com.smartfactory.event.dto;
 
-import jakarta.validation.constraints.NotBlank;
+import com.smartfactory.event.model.EventType;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
@@ -10,9 +10,8 @@ public record EventRequest(
         @NotNull(message = "machineId est obligatoire")
         Long machineId,
 
-        @NotBlank(message = "type est obligatoire")
-        @Size(max = 50, message = "type: 50 caracteres maximum")
-        String type,
+        @NotNull(message = "type est obligatoire (TEMPERATURE, VIBRATION, PRESSURE, MACHINE_STATUS)")
+        EventType type,
 
         @NotNull(message = "value est obligatoire")
         Double value,
@@ -21,6 +20,6 @@ public record EventRequest(
         String unit,
 
         // Optionnel : si absent, on prend la date du serveur
-        LocalDateTime measuredAt
+        LocalDateTime timestamp
 ) {
 }

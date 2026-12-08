@@ -1,13 +1,18 @@
 package com.smartfactory.event.dto;
 
+import com.smartfactory.event.model.EventStatus;
+import com.smartfactory.event.model.EventType;
+
 import java.time.LocalDateTime;
 
 public record EventResponse(
         Long id,
+        Long sensorId,
         Long machineId,
-        String type,
-        Double value,
+        EventType type,
         String unit,
-        LocalDateTime measuredAt
+        Double value,
+        LocalDateTime timestamp,
+        EventStatus status
 ) {
 }
